@@ -4,7 +4,7 @@
   "codeowners": [
     "@sergey08"
   ],
-  "config_flow": true,
+  "config_flow": false,
   "documentation": "https://github.com/sergey08/mi-fitness-integration",
   "integration_type": "service",
   "iot_class": "cloud_polling",
