@@ -1,0 +1,31 @@
+Mi Fitness for Home Assistant
+Copyright (c) 2026 sergey08
+Licensed under the MIT License (see LICENSE).
+
+This project reuses, adapts or builds on the following free-licensed work.
+Each piece keeps its own copyright and MIT license terms:
+
+- Jenwein/mifit — MIT License, Copyright (c) 2026 Jenwein
+  https://github.com/Jenwein/mifit
+  QR login and Xiaomi Mi Fitness cloud reading, used as a library
+  dependency where possible instead of copying code.
+
+- batareya16/MiFitnessHass — MIT License, Copyright (c) 2026 batareya16
+  https://github.com/batareya16/MiFitnessHass
+  Sensor definitions and data mappings (activity, heart rate, sleep
+  stages, SpO2, stand hours) adapted with attribution. Its password
+  login is not reused.
+
+- Z-weapon/xiaomi-health — MIT License,
+  Copyright (c) 2026 Xiaomi Health integration contributors,
+  Copyright (c) 2026 batareya16
+  https://github.com/Z-weapon/xiaomi-health
+  QR config-flow and coordinator patterns adapted with attribution.
+
+- AlexxIT/SmartScaleConnect — MIT License, Copyright (c) 2025 Alexey Khit
+  https://github.com/AlexxIT/SmartScaleConnect
+  Reference for scale and body-composition data only.
+
+The Xiaomi Mi Fitness Android app was inspected only as a reference for
+cloud routes and data behaviour. No Xiaomi code, assets or trademarks are
+included. This project is unofficial and not affiliated with Xiaomi.

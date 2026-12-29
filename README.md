@@ -17,6 +17,10 @@ The watch model does not matter: data is read at account level, so whatever your
 - Last workout, with start, duration, distance, calories and heart rate as attributes
 - Last sync time
 
+## Credits
+
+Built on free-licensed work, each piece under its own MIT license: [Jenwein/mifit](https://github.com/Jenwein/mifit) for QR login and cloud reading, [batareya16/MiFitnessHass](https://github.com/batareya16/MiFitnessHass) for sensor definitions and data mappings, and [Z-weapon/xiaomi-health](https://github.com/Z-weapon/xiaomi-health) for QR config-flow patterns. See NOTICE for full attribution.
+
 ## License
 
 MIT
@@ -41,6 +45,10 @@ El modelo de reloj da igual: los datos se leen a nivel de cuenta, así que apare
 - Salud: SpO2, estrés medio del día, peso e IMC cuando estén disponibles
 - Último entrenamiento, con inicio, duración, distancia, calorías y pulso como atributos
 - Hora de la última sincronización
+
+## Créditos
+
+Construido sobre trabajo de libre uso, cada pieza con su propia licencia MIT: [Jenwein/mifit](https://github.com/Jenwein/mifit) para el login por QR y la lectura de la nube, [batareya16/MiFitnessHass](https://github.com/batareya16/MiFitnessHass) para las definiciones de sensores y el mapeo de datos, y [Z-weapon/xiaomi-health](https://github.com/Z-weapon/xiaomi-health) para los patrones del flujo de configuración por QR. Atribución completa en NOTICE.
 
 ## Licencia
 
