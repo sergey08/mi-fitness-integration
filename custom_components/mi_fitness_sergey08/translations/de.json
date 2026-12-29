@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Bei Mi Fitness anmelden",
+        "description": "Lass das Land leer, wir finden die Region deines Kontos. Fülle es nur aus, wenn dein Xiaomi-Konto zu einem anderen Land gehört als dem in Mi Fitness gewählten. Dein Passwort wird hier nicht abgefragt oder gespeichert.",
+        "data": {
+          "country": "Land (optional)"
+        }
+      },
+      "wait": {
+        "title": "Warten auf dein Handy",
+        "description": "Öffne diesen Link auf deinem Handy und bestätige die Anmeldung mit deinem Xiaomi-Konto: {login_url}\n\nDieser Bildschirm geht von selbst weiter, sobald du bestätigst; lass ihn offen. Der Link läuft nach etwa zwei Minuten ab."
+      },
+      "reauth_confirm": {
+        "title": "Erneut bei Mi Fitness anmelden",
+        "description": "Deine Mi-Fitness-Anmeldung ist abgelaufen. Mach weiter, um einen neuen QR-Code zu bekommen, und scanne ihn mit der Mi-Fitness-App, mit demselben Konto."
+      }
+    },
+    "error": {
+      "cannot_connect": "Xiaomi konnte nicht erreicht werden. Prüfe deine Internetverbindung und versuche es in ein paar Minuten erneut.",
+      "login_expired": "Dieser QR-Code ist abgelaufen. Fang von vorne an, um einen neuen zu bekommen, und scanne ihn gleich.",
+      "login_rejected": "Die Anmeldung wurde in der App abgelehnt, oder das Konto stimmt nicht überein. Fang von vorne an und bestätige sie in Mi Fitness.",
+      "unknown": "Bei der Anmeldung ist etwas schiefgelaufen. Versuche es erneut; die Einzelheiten stehen im Protokoll von Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Dieses Mi-Fitness-Konto ist bereits eingerichtet.",
+      "reauth_successful": "Du bist wieder bei Mi Fitness angemeldet."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "steps_today": {
+        "name": "Schritte heute"
+      },
+      "distance_today": {
+        "name": "Strecke heute"
+      },
+      "active_calories_today": {
+        "name": "Aktive Kalorien heute"
+      },
+      "activity_minutes_today": {
+        "name": "Aktive Minuten heute"
+      },
+      "heart_rate_latest": {
+        "name": "Herzfrequenz"
+      },
+      "heart_rate_resting": {
+        "name": "Ruheherzfrequenz"
+      },
+      "heart_rate_average": {
+        "name": "Durchschnittliche Herzfrequenz"
+      },
+      "heart_rate_max": {
+        "name": "Maximale Herzfrequenz"
+      },
+      "last_read": {
+        "name": "Letzte Aktualisierung"
+      },
+      "sleep_duration": {
+        "name": "Schlafdauer"
+      },
+      "sleep_deep": {
+        "name": "Tiefschlaf"
+      },
+      "sleep_light": {
+        "name": "Leichtschlaf"
+      },
+      "sleep_rem": {
+        "name": "REM-Schlaf"
+      },
+      "sleep_awake": {
+        "name": "Wachzeit"
+      },
+      "spo2": {
+        "name": "SpO2"
+      },
+      "stress_average": {
+        "name": "Durchschnittlicher Stress"
+      },
+      "last_workout": {
+        "name": "Letztes Training"
+      },
+      "weight": {
+        "name": "Gewicht"
+      },
+      "bmi": {
+        "name": "BMI"
+      }
+    }
+  }
+}

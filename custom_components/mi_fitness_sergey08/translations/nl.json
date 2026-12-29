@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aanmelden bij Mi Fitness",
+        "description": "Laat het land leeg en wij zoeken de regio van je account. Vul het alleen in als je Xiaomi-account bij een ander land hoort dan gekozen in Mi Fitness. Je wachtwoord wordt hier niet gevraagd of bewaard.",
+        "data": {
+          "country": "Land (optioneel)"
+        }
+      },
+      "wait": {
+        "title": "Wachten op je telefoon",
+        "description": "Open deze link op je telefoon en keur het inloggen met je Xiaomi-account goed: {login_url}\n\nDit scherm gaat vanzelf verder zodra je goedkeurt; laat het open. De link verloopt na ongeveer twee minuten."
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw aanmelden bij Mi Fitness",
+        "description": "Je aanmelding bij Mi Fitness is verlopen. Ga verder om een nieuwe QR-code te krijgen en scan die met de Mi Fitness-app, met hetzelfde account."
+      }
+    },
+    "error": {
+      "cannot_connect": "Xiaomi kon niet worden bereikt. Controleer je internetverbinding en probeer het over een paar minuten opnieuw.",
+      "login_expired": "Die QR-code is verlopen. Begin opnieuw om een nieuwe te krijgen en scan hem meteen.",
+      "login_rejected": "Het aanmelden is in de app geweigerd, of het account komt niet overeen. Begin opnieuw en bevestig het in Mi Fitness.",
+      "unknown": "Er ging iets mis bij het aanmelden. Probeer het opnieuw; in het logboek van Home Assistant staan de details."
+    },
+    "abort": {
+      "already_configured": "Dit Mi Fitness-account is al ingesteld.",
+      "reauth_successful": "Je bent opnieuw aangemeld bij Mi Fitness."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "steps_today": {
+        "name": "Stappen vandaag"
+      },
+      "distance_today": {
+        "name": "Afstand vandaag"
+      },
+      "active_calories_today": {
+        "name": "Actieve calorieën vandaag"
+      },
+      "activity_minutes_today": {
+        "name": "Actieve minuten vandaag"
+      },
+      "heart_rate_latest": {
+        "name": "Hartslag"
+      },
+      "heart_rate_resting": {
+        "name": "Rusthartslag"
+      },
+      "heart_rate_average": {
+        "name": "Gemiddelde hartslag"
+      },
+      "heart_rate_max": {
+        "name": "Maximale hartslag"
+      },
+      "last_read": {
+        "name": "Laatste update"
+      },
+      "sleep_duration": {
+        "name": "Slaapduur"
+      },
+      "sleep_deep": {
+        "name": "Diepe slaap"
+      },
+      "sleep_light": {
+        "name": "Lichte slaap"
+      },
+      "sleep_rem": {
+        "name": "REM-slaap"
+      },
+      "sleep_awake": {
+        "name": "Wakkere tijd"
+      },
+      "spo2": {
+        "name": "SpO2"
+      },
+      "stress_average": {
+        "name": "Gemiddelde stress"
+      },
+      "last_workout": {
+        "name": "Laatste training"
+      },
+      "weight": {
+        "name": "Gewicht"
+      },
+      "bmi": {
+        "name": "BMI"
+      }
+    }
+  }
+}

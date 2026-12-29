@@ -29,3 +29,11 @@ Each piece keeps its own copyright and MIT license terms:
 The Xiaomi Mi Fitness Android app was inspected only as a reference for
 cloud routes and data behaviour. No Xiaomi code, assets or trademarks are
 included. This project is unofficial and not affiliated with Xiaomi.
+
+Decision (2026-12-30): the mifit code is adapted inside the integration
+(custom_components/mi_fitness_sergey08/api) instead of depending on the
+PyPI package, because mifit 0.4.1 requires mcp>=2.3, which would install
+an MCP server, Starlette, Uvicorn and Pydantic into Home Assistant.
+The adapted subset has no third-party dependencies: HTTP goes through
+the Python standard library. Each adapted file keeps its attribution
+header.

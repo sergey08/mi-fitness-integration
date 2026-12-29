@@ -1,0 +1,124 @@
+"""Config flow: approve a Xiaomi sign-in link, no password involved."""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+
+import voluptuous as vol
+from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
+from homeassistant.helpers import config_validation as cv
+
+from .api import QrLogin, session_to_dict
+from .api.errors import ApiError, AuthError, MiFitError, RegionError
+from .const import CONF_COUNTRY, CONF_SESSION, DOMAIN
+
+_LOGGER = logging.getLogger(__name__)
+
+
+class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
+    """Sign in by approving a link on the phone."""
+
+    VERSION = 1
+
+    def __init__(self) -> None:
+        self._country: str | None = None
+        self._login: QrLogin | None = None
+        self._login_url: str | None = None
+        self._task: asyncio.Task | None = None
+        self._reauth_entry = None
+
+    async def async_step_user(self, user_input=None) -> ConfigFlowResult:
+        if user_input is not None:
+            country = (user_input.get(CONF_COUNTRY) or "").strip().upper() or None
+            self._country = country
+            return await self._async_start_login()
+        return self.async_show_form(
+            step_id="user",
+            data_schema=vol.Schema({vol.Optional(CONF_COUNTRY, default=""): cv.string}),
+        )
+
+    async def _async_start_login(self) -> ConfigFlowResult:
+        self._login = QrLogin()
+        try:
+            challenge = await self.hass.async_add_executor_job(self._login.start)
+        except (MiFitError, OSError):
+            return self.async_show_form(
+                step_id="user",
+                data_schema=vol.Schema(
+                    {vol.Optional(CONF_COUNTRY, default=""): cv.string}
+                ),
+                errors={"base": "cannot_connect"},
+            )
+        self._login_url = challenge.login_url
+        self._task = self.hass.async_create_task(
+            self.hass.async_add_executor_job(
+                lambda: self._login.wait(country=self._country)
+            )
+        )
+        return await self.async_step_wait()
+
+    async def async_step_wait(self, user_input=None) -> ConfigFlowResult:
+        if self._task is None:
+            return await self.async_step_user()
+        if not self._task.done():
+            return self.async_show_progress(
+                step_id="wait",
+                progress_action="wait",
+                progress_task=self._task,
+                description_placeholders={"login_url": self._login_url or ""},
+            )
+        return self.async_show_progress_done(next_step_id="finish")
+
+    async def async_step_finish(self, user_input=None) -> ConfigFlowResult:
+        try:
+            session = self._task.result()
+        except (TimeoutError, OSError):
+            return self.async_show_form(
+                step_id="user",
+                data_schema=vol.Schema(
+                    {vol.Optional(CONF_COUNTRY, default=""): cv.string}
+                ),
+                errors={"base": "login_expired"},
+            )
+        except (AuthError, ApiError):
+            return self.async_show_form(
+                step_id="user",
+                data_schema=vol.Schema(
+                    {vol.Optional(CONF_COUNTRY, default=""): cv.string}
+                ),
+                errors={"base": "login_rejected"},
+            )
+        except (RegionError, MiFitError, ValueError):
+            _LOGGER.exception("Mi Fitness sign-in failed")
+            return self.async_show_form(
+                step_id="user",
+                data_schema=vol.Schema(
+                    {vol.Optional(CONF_COUNTRY, default=""): cv.string}
+                ),
+                errors={"base": "unknown"},
+            )
+        data = {
+            CONF_SESSION: session_to_dict(session),
+            CONF_COUNTRY: self._country or "",
+        }
+        if self._reauth_entry is not None:
+            self.hass.config_entries.async_update_entry(
+                self._reauth_entry, data={**self._reauth_entry.data, **data}
+            )
+            await self.hass.config_entries.async_reload(self._reauth_entry.entry_id)
+            return self.async_abort(reason="reauth_successful")
+        await self.async_set_unique_id(session.user_id)
+        self._abort_if_unique_id_configured()
+        return self.async_create_entry(title="Mi Fitness", data=data)
+
+    async def async_step_reauth(self, entry_data) -> ConfigFlowResult:
+        self._reauth_entry = self.hass.config_entries.async_get_entry(
+            self.context["entry_id"]
+        )
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(self, user_input=None) -> ConfigFlowResult:
+        if user_input is not None:
+            return await self._async_start_login()
+        return self.async_show_form(step_id="reauth_confirm", data_schema=vol.Schema({}))

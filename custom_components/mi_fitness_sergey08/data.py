@@ -1,0 +1,119 @@
+"""Map Mi Fitness cloud records to sensor values.
+
+Pure functions, no Home Assistant imports, so they are unit-tested offline
+with synthetic fixtures. Missing data stays ``None`` (unknown in Home
+Assistant), never an invented zero.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+
+def _by_date(records, date_str):
+    for record in records or []:
+        if getattr(record, "date", None) == date_str:
+            return record
+    return None
+
+
+def _latest(records, key):
+    records = [r for r in (records or []) if getattr(r, key, None) is not None]
+    if not records:
+        return None
+    return max(records, key=lambda r: getattr(r, key))
+
+
+def map_data(
+    *,
+    today: str,
+    steps=None,
+    consumption=None,
+    activity=None,
+    heart_rate_daily=None,
+    heart_rate_samples=None,
+    sleep=None,
+    spo2=None,
+    stress=None,
+    weight=None,
+    workouts=None,
+    read_at: datetime | None = None,
+) -> dict:
+    """Build the sensor value dict from domain record lists."""
+    data: dict = {}
+
+    step = _by_date(steps, today)
+    data["steps_today"] = step.steps if step else None
+    data["distance_today"] = (
+        round(step.distance_m / 1000, 3) if step and step.distance_m is not None else None
+    )
+
+    cons = _by_date(consumption, today)
+    act = _by_date(activity, today)
+    active = None
+    if cons is not None and cons.active_kcal is not None:
+        active = cons.active_kcal
+    elif act is not None:
+        active = act.active_kcal
+    data["active_calories_today"] = round(active) if active is not None else None
+    data["activity_minutes_today"] = act.activity_min if act else None
+
+    hr = _by_date(heart_rate_daily, today)
+    data["heart_rate_resting"] = hr.resting_bpm if hr else None
+    data["heart_rate_average"] = hr.avg_bpm if hr else None
+    data["heart_rate_max"] = hr.max_bpm if hr else None
+
+    sample = _latest(heart_rate_samples, "epoch_s")
+    data["heart_rate_latest"] = sample.bpm if sample else None
+    data["heart_rate_latest_at"] = (
+        datetime.fromtimestamp(sample.epoch_s, tz=timezone.utc) if sample else None
+    )
+
+    sleep_record = _latest(
+        [r for r in (sleep or []) if r.asleep_min is not None], "epoch_s"
+    )
+    data["sleep_duration"] = sleep_record.asleep_min if sleep_record else None
+    for key, attr in (
+        ("sleep_deep", "deep_min"),
+        ("sleep_light", "light_min"),
+        ("sleep_rem", "rem_min"),
+        ("sleep_awake", "awake_min"),
+    ):
+        data[key] = getattr(sleep_record, attr) if sleep_record else None
+    data["sleep_date"] = sleep_record.date if sleep_record else None
+
+    spo2_record = _by_date(spo2, today) or _latest(spo2, "epoch_s")
+    data["spo2"] = spo2_record.avg_spo2_pct if spo2_record else None
+
+    stress_record = _by_date(stress, today) or _latest(stress, "epoch_s")
+    data["stress_average"] = (
+        stress_record.avg_stress_level if stress_record else None
+    )
+
+    weighing = _latest(weight, "epoch_s")
+    data["weight"] = weighing.weight_kg if weighing else None
+    data["bmi"] = weighing.bmi if weighing else None
+
+    workout = _latest(workouts, "start_epoch_s")
+    data["last_workout"] = (
+        datetime.fromtimestamp(workout.start_epoch_s, tz=timezone.utc)
+        if workout
+        else None
+    )
+    data["last_workout_attrs"] = (
+        {
+            "sport": workout.sport,
+            "duration_s": workout.duration_s,
+            "distance_m": workout.distance_m,
+            "active_kcal": workout.active_kcal,
+            "total_kcal": workout.total_kcal,
+            "avg_hr_bpm": workout.avg_hr_bpm,
+            "max_hr_bpm": workout.max_hr_bpm,
+            "steps": workout.steps,
+        }
+        if workout
+        else {}
+    )
+
+    data["last_read"] = read_at
+    return data

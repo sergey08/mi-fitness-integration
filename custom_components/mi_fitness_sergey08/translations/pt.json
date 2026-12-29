@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Iniciar sessão no Mi Fitness",
+        "description": "Deixe o país vazio e encontraremos a região da sua conta. Preencha-o apenas se a sua conta Xiaomi pertencer a outro país diferente do escolhido no Mi Fitness. A sua palavra-passe não é pedida nem guardada aqui.",
+        "data": {
+          "country": "País (opcional)"
+        }
+      },
+      "wait": {
+        "title": "À espera do seu telemóvel",
+        "description": "Abra esta ligação no telemóvel e aprove o início de sessão com a sua conta Xiaomi: {login_url}\n\nEste ecrã continuará sozinho assim que aprovar; deixe-o aberto. A ligação expira após cerca de dois minutos."
+      },
+      "reauth_confirm": {
+        "title": "Voltar a iniciar sessão no Mi Fitness",
+        "description": "O seu início de sessão no Mi Fitness expirou. Continue para obter um novo código QR e lê-lo com a aplicação Mi Fitness, com a mesma conta."
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível contactar a Xiaomi. Verifique a sua ligação à Internet e tente novamente dentro de alguns minutos.",
+      "login_expired": "Esse código QR expirou. Comece de novo para obter um novo e leia-o de imediato.",
+      "login_rejected": "O início de sessão foi recusado na aplicação, ou a conta não corresponde. Comece de novo e confirme-o no Mi Fitness.",
+      "unknown": "Algo correu mal ao iniciar sessão. Tente novamente; o registo do Home Assistant tem os detalhes."
+    },
+    "abort": {
+      "already_configured": "Esta conta Mi Fitness já está configurada.",
+      "reauth_successful": "Voltou a iniciar sessão no Mi Fitness."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "steps_today": {
+        "name": "Passos hoje"
+      },
+      "distance_today": {
+        "name": "Distância hoje"
+      },
+      "active_calories_today": {
+        "name": "Calorias ativas hoje"
+      },
+      "activity_minutes_today": {
+        "name": "Minutos ativos hoje"
+      },
+      "heart_rate_latest": {
+        "name": "Frequência cardíaca"
+      },
+      "heart_rate_resting": {
+        "name": "Frequência cardíaca em repouso"
+      },
+      "heart_rate_average": {
+        "name": "Frequência cardíaca média"
+      },
+      "heart_rate_max": {
+        "name": "Frequência cardíaca máxima"
+      },
+      "last_read": {
+        "name": "Última atualização"
+      },
+      "sleep_duration": {
+        "name": "Duração do sono"
+      },
+      "sleep_deep": {
+        "name": "Sono profundo"
+      },
+      "sleep_light": {
+        "name": "Sono leve"
+      },
+      "sleep_rem": {
+        "name": "Sono REM"
+      },
+      "sleep_awake": {
+        "name": "Tempo de vigília"
+      },
+      "spo2": {
+        "name": "SpO2"
+      },
+      "stress_average": {
+        "name": "Stress médio"
+      },
+      "last_workout": {
+        "name": "Último treino"
+      },
+      "weight": {
+        "name": "Peso"
+      },
+      "bmi": {
+        "name": "IMC"
+      }
+    }
+  }
+}

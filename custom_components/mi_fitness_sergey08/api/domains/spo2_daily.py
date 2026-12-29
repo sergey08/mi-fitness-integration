@@ -1,0 +1,74 @@
+# Adapted from Jenwein/mifit 0.4.1 (https://github.com/Jenwein/mifit),
+# Copyright (c) 2026 Jenwein, used under the MIT License.
+# See NOTICE in the repository root for the full attribution.
+# Changes for Home Assistant: relative imports, no CLI/MCP/file session
+# storage, stdlib HTTP transport injected by the integration.
+"""SpO2 daily domain: one summary per local day from the daily report.
+
+Each returned row is an outer object whose ``time`` is the day key and whose
+``value`` is a JSON *string* (the day's figures, no time of its own) that is
+decoded a second time here. The decoded value dicts go to ``DomainResult.raw``
+untouched; ``records`` holds the normalized ``Spo2DailySummary`` view of each row
+(day from the outer ``time``, figures from the value).
+
+The day rules are those of steps (notes/06): the key is the UTC midnight of the
+local date the row stands for, and the window is built from the caller's local
+days (``days.report_window``).
+
+``avg_spo2_pct`` is the service's own daily average, deliberately not recomputed
+from the day's points: the app's average is not their plain mean (notes/04 §4).
+``lack_spo2_count`` and ``latest_spo2`` stay in ``raw`` only, because their
+meaning is unverified; ``latest_spo2.time`` in particular is a shifted local
+clock, not a true instant.
+"""
+
+from __future__ import annotations
+
+from datetime import tzinfo
+
+from ..domains.base import DomainResult, as_positive_int, register
+from ..domains.daily_report import fetch_daily_summaries
+from ..models.spo2 import Spo2DailySummary
+from ..transport import Transport
+
+
+@register("spo2_daily")
+def fetch_spo2_daily(
+    t: Transport, start_epoch_s: int, end_epoch_s: int, *, tz: tzinfo | None = None
+) -> DomainResult:
+    """Fetch the daily SpO2 summaries for every local day from start to end.
+
+    Days are calendar days in ``tz``, the machine's local zone by default: the first
+    is the one holding ``start_epoch_s`` and the last the one holding
+    ``end_epoch_s``, both inclusive. Each record's ``date`` is its local date and
+    ``epoch_s`` that date's local midnight.
+
+    A window with no rows gives an empty result, never a fabricated figure. A row
+    whose outer ``time`` is missing or unusable is skipped with a note (its decoded
+    value is still kept in ``raw``). A figure that is absent, ``0``, negative or not
+    a number becomes ``None``: ``0`` is treated as "not measured". A row whose
+    figures are all missing still gives a record, with every figure ``None``. A
+    read that stalled on an unusable cursor ends with a note saying days may be
+    missing.
+    """
+    return fetch_daily_summaries(
+        t,
+        "spo2",
+        start_epoch_s,
+        end_epoch_s,
+        what="daily SpO2",
+        summarize=_summary,
+        tz=tz,
+    )
+
+
+def _summary(day: str, epoch_s: int, value: dict) -> Spo2DailySummary:
+    # The day comes from the OUTER entry's ``time``, never from the value
+    # (``latest_spo2.time`` is a shifted local clock, not the day).
+    return Spo2DailySummary(
+        date=day,
+        epoch_s=epoch_s,
+        avg_spo2_pct=as_positive_int(value.get("avg_spo2")),
+        max_spo2_pct=as_positive_int(value.get("max_spo2")),
+        min_spo2_pct=as_positive_int(value.get("min_spo2")),
+    )
