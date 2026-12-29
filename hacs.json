@@ -1,0 +1,8 @@
+{
+  "name": "Mi Fitness",
+  "homeassistant": "2026.11.0",
+  "render_readme": true,
+  "zip_release": true,
+  "filename": "mi_fitness.zip",
+  "hide_default_branch": true
+}

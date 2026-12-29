@@ -1,0 +1,14 @@
+{
+  "domain": "mi_fitness_sergey08",
+  "name": "Mi Fitness",
+  "codeowners": [
+    "@sergey08"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/sergey08/mi-fitness-integration",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/sergey08/mi-fitness-integration/issues",
+  "requirements": [],
+  "version": "0.1.0-beta.1"
+}
