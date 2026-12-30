@@ -8,9 +8,16 @@
           "country": "País (opcional)"
         }
       },
+      "scan": {
+        "title": "Aprovar o início de sessão",
+        "description": "Digitalize este código QR com a aplicação Xiaomi Home ou Mi Fitness, ou abra esta ligação no telemóvel: {login_url}\n\nSe abrir a ligação, a sua conta Xiaomi já deve estar iniciada nesse navegador; se vir texto em bruto ou um erro, inicie sessão na sua conta Xiaomi no navegador primeiro e recomece aqui para obter um novo código. O código expira após cerca de dois minutos. Depois de aprovar, prima Enviar.",
+        "data": {
+          "qr": "Código QR"
+        }
+      },
       "wait": {
         "title": "À espera do seu telemóvel",
-        "description": "Abra esta ligação no telemóvel e aprove o início de sessão com a sua conta Xiaomi: {login_url}\n\nEste ecrã continuará sozinho assim que aprovar; deixe-o aberto. A ligação expira após cerca de dois minutos."
+        "description": "A aguardar a aprovação. Este ecrã continuará sozinho; deixe-o aberto."
       },
       "reauth_confirm": {
         "title": "Voltar a iniciar sessão no Mi Fitness",
@@ -28,7 +35,7 @@
       "reauth_successful": "Voltou a iniciar sessão no Mi Fitness."
     },
     "progress": {
-      "wait": "Abre esta ligação no telemóvel e aprova o início de sessão com a tua conta Xiaomi: {login_url}\n\nEste ecrã continua sozinho quando aprovares; deixa-o aberto. A ligação expira após cerca de dois minutos."
+      "wait": "A aguardar a aprovação. Este ecrã continuará sozinho; deixe-o aberto."
     }
   },
   "entity": {

@@ -8,9 +8,16 @@
           "country": "Land (optional)"
         }
       },
+      "scan": {
+        "title": "Anmeldung bestätigen",
+        "description": "Scanne diesen QR-Code mit der Xiaomi Home- oder Mi Fitness-App oder öffne diesen Link auf deinem Handy: {login_url}\n\nWenn du den Link öffnest, muss dein Xiaomi-Konto in diesem Browser bereits angemeldet sein; siehst du Rohtext oder einen Fehler, melde dich zuerst im Browser bei deinem Xiaomi-Konto an und starte hier neu für einen frischen Code. Der Code läuft nach etwa zwei Minuten ab. Nach der Bestätigung auf Senden tippen.",
+        "data": {
+          "qr": "QR-Code"
+        }
+      },
       "wait": {
         "title": "Warten auf dein Handy",
-        "description": "Öffne diesen Link auf deinem Handy und bestätige die Anmeldung mit deinem Xiaomi-Konto: {login_url}\n\nDieser Bildschirm geht von selbst weiter, sobald du bestätigst; lass ihn offen. Der Link läuft nach etwa zwei Minuten ab."
+        "description": "Warten auf die Bestätigung. Dieser Bildschirm geht von selbst weiter; lass ihn offen."
       },
       "reauth_confirm": {
         "title": "Erneut bei Mi Fitness anmelden",
@@ -28,7 +35,7 @@
       "reauth_successful": "Du bist wieder bei Mi Fitness angemeldet."
     },
     "progress": {
-      "wait": "Öffne diesen Link auf deinem Handy und bestätige die Anmeldung mit deinem Xiaomi-Konto: {login_url}\n\nDieser Bildschirm geht von selbst weiter, sobald du bestätigst; lass ihn offen. Der Link läuft nach etwa zwei Minuten ab."
+      "wait": "Warten auf die Bestätigung. Dieser Bildschirm geht von selbst weiter; lass ihn offen."
     }
   },
   "entity": {

@@ -8,9 +8,16 @@
           "country": "Country (optional)"
         }
       },
+      "scan": {
+        "title": "Approve the sign-in",
+        "description": "Scan this QR code with the Xiaomi Home or Mi Fitness app, or open this link on your phone: {login_url}\n\nIf you open the link, your Xiaomi account must already be signed in in that browser; if you see raw text or an error, sign in to your Xiaomi account in the browser first, then start again here for a fresh code. The code expires after about two minutes. When you have approved it, press Submit.",
+        "data": {
+          "qr": "QR code"
+        }
+      },
       "wait": {
         "title": "Waiting for your phone",
-        "description": "Open this link on your phone and approve the sign-in with your Xiaomi account: {login_url}\n\nThis screen continues on its own when you approve it; keep it open. The link expires after about two minutes."
+        "description": "Waiting for approval. This screen continues on its own; keep it open."
       },
       "reauth_confirm": {
         "title": "Sign in to Mi Fitness again",
@@ -28,7 +35,7 @@
       "reauth_successful": "You are signed in to Mi Fitness again."
     },
     "progress": {
-      "wait": "Open this link on your phone and approve the sign-in with your Xiaomi account: {login_url}\n\nThis screen continues on its own when you approve it; keep it open. The link expires after about two minutes."
+      "wait": "Waiting for approval. This screen continues on its own; keep it open."
     }
   },
   "entity": {

@@ -8,9 +8,16 @@
           "country": "Land (optioneel)"
         }
       },
+      "scan": {
+        "title": "Inloggen goedkeuren",
+        "description": "Scan deze QR-code met de Xiaomi Home- of Mi Fitness-app, of open deze link op je telefoon: {login_url}\n\nAls je de link opent, moet je Xiaomi-account al ingelogd zijn in die browser; zie je ruwe tekst of een fout, log dan eerst in op je Xiaomi-account in de browser en begin hier opnieuw voor een nieuwe code. De code verloopt na ongeveer twee minuten. Druk na goedkeuring op Verzenden.",
+        "data": {
+          "qr": "QR-code"
+        }
+      },
       "wait": {
         "title": "Wachten op je telefoon",
-        "description": "Open deze link op je telefoon en keur het inloggen met je Xiaomi-account goed: {login_url}\n\nDit scherm gaat vanzelf verder zodra je goedkeurt; laat het open. De link verloopt na ongeveer twee minuten."
+        "description": "Wachten op goedkeuring. Dit scherm gaat vanzelf verder; laat het open."
       },
       "reauth_confirm": {
         "title": "Opnieuw aanmelden bij Mi Fitness",
@@ -28,7 +35,7 @@
       "reauth_successful": "Je bent opnieuw aangemeld bij Mi Fitness."
     },
     "progress": {
-      "wait": "Open deze link op je telefoon en keur het inloggen met je Xiaomi-account goed: {login_url}\n\nDit scherm gaat vanzelf verder zodra je goedkeurt; laat het open. De link verloopt na ongeveer twee minuten."
+      "wait": "Wachten op goedkeuring. Dit scherm gaat vanzelf verder; laat het open."
     }
   },
   "entity": {

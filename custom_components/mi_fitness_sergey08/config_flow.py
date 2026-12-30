@@ -7,7 +7,7 @@ import logging
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, selector
 
 from .api import QrLogin, session_to_dict
 from .api.errors import ApiError, AuthError, MiFitError, RegionError
@@ -25,6 +25,7 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
         self._country: str | None = None
         self._login: QrLogin | None = None
         self._login_url: str | None = None
+        self._qr_payload: str | None = None
         self._task: asyncio.Task | None = None
         self._reauth_entry = None
 
@@ -57,7 +58,12 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 errors={"base": "cannot_connect"},
             )
-        self._login_url = challenge.login_url
+        # qr_payload is the /pass/qr/login URL meant to be scanned (or
+        # opened) for approval; login_url is the longPolling endpoint,
+        # which answers raw JSON (code 70016) in a browser without a
+        # Xiaomi session, as seen in real use on beta.3.
+        self._login_url = challenge.qr_payload
+        self._qr_payload = challenge.qr_payload
         try:
             # async_create_task takes a coroutine, not the Future that
             # async_add_executor_job returns: passing the Future raises
@@ -65,7 +71,7 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
             # which escaped the flow and HA showed its generic
             # "Unknown error occurred" (beta.1 and beta.2 in real use).
             self._task = self.hass.async_create_task(self._async_wait_login())
-            return await self.async_step_wait()
+            return await self.async_step_scan()
         except Exception as err:  # noqa: BLE001 - never leak HA's generic error
             _LOGGER.warning(
                 "Mi Fitness sign-in could not start (%s)", type(err).__name__
@@ -82,6 +88,30 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
         """Wait for approval in the executor, as a coroutine for the task."""
         return await self.hass.async_add_executor_job(
             lambda: self._login.wait(country=self._country)
+        )
+
+    async def async_step_scan(self, user_input=None) -> ConfigFlowResult:
+        """Show the QR code and the approval link; submit once approved."""
+        if self._task is None:
+            return await self.async_step_user()
+        if user_input is not None:
+            return await self.async_step_wait()
+        return self.async_show_form(
+            step_id="scan",
+            data_schema=vol.Schema(
+                {
+                    vol.Optional("qr"): selector.QrCodeSelector(
+                        config=selector.QrCodeSelectorConfig(
+                            data=self._qr_payload or "",
+                            scale=6,
+                            error_correction_level=(
+                                selector.QrErrorCorrectionLevel.QUARTILE
+                            ),
+                        )
+                    )
+                }
+            ),
+            description_placeholders={"login_url": self._login_url or ""},
         )
 
     async def async_step_wait(self, user_input=None) -> ConfigFlowResult:

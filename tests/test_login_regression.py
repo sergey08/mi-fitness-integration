@@ -23,8 +23,13 @@ class LoginRegressionTest(unittest.TestCase):
             data = json.loads(
                 (COMPONENT / f"translations/{lang}.json").read_text()
             )
-            text = data["config"]["progress"]["wait"]
-            self.assertIn("{login_url}", text, lang)
+            # beta.3 in real use: opening the longPolling login_url in a
+            # browser without a Xiaomi session returned raw JSON (code
+            # 70016). The scan step must carry the approval link
+            # placeholder; the progress text no longer needs it.
+            scan = data["config"]["step"]["scan"]["description"]
+            self.assertIn("{login_url}", scan, lang)
+            self.assertTrue(data["config"]["progress"]["wait"], lang)
 
     def test_default_transport_prefers_requests(self):
         src = (COMPONENT / "api/http_client.py").read_text()

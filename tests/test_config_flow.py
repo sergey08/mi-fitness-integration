@@ -45,6 +45,25 @@ def _load_config_flow():
     vol.Schema = Schema
     vol.Optional = Optional
 
+    selmod = types.ModuleType("homeassistant.helpers.selector")
+
+    class QrCodeSelectorConfig:
+        def __init__(self, data=None, scale=None, error_correction_level=None):
+            self.data = data
+            self.scale = scale
+            self.error_correction_level = error_correction_level
+
+    class QrCodeSelector:
+        def __init__(self, config=None):
+            self.config = config
+
+    class QrErrorCorrectionLevel:
+        QUARTILE = "quartile"
+
+    selmod.QrCodeSelector = QrCodeSelector
+    selmod.QrCodeSelectorConfig = QrCodeSelectorConfig
+    selmod.QrErrorCorrectionLevel = QrErrorCorrectionLevel
+
     ce = types.ModuleType("homeassistant.config_entries")
     cvmod = types.ModuleType("homeassistant.helpers.config_validation")
     cvmod.string = str
@@ -85,6 +104,7 @@ def _load_config_flow():
             "homeassistant.config_entries",
             "homeassistant.helpers",
             "homeassistant.helpers.config_validation",
+            "homeassistant.helpers.selector",
             "comp",
             "comp.config_flow",
         )
@@ -94,6 +114,7 @@ def _load_config_flow():
     sys.modules["homeassistant.config_entries"] = ce
     sys.modules["homeassistant.helpers"] = types.ModuleType("homeassistant.helpers")
     sys.modules["homeassistant.helpers.config_validation"] = cvmod
+    sys.modules["homeassistant.helpers.selector"] = selmod
     pkg = types.ModuleType("comp")
     pkg.__path__ = [str(COMPONENT)]
     sys.modules["comp"] = pkg
@@ -125,7 +146,8 @@ class FakeHass:
 
 
 class FakeChallenge:
-    login_url = "https://example.invalid/login"
+    login_url = "https://example.invalid/longPolling/login"
+    qr_payload = "https://example.invalid/pass/qr/login"
 
 
 class FakeSession:
@@ -154,9 +176,21 @@ class ConfigFlowTest(unittest.TestCase):
         async def run():
             flow = self._flow(Qr)
             result = await flow.async_step_user({"country": ""})
-            self.assertEqual(result["type"], "show_progress")
-            self.assertEqual(result["progress_action"], "wait")
-            self.assertIn("login_url", result["description_placeholders"])
+            # Scan form: QR selector carries qr_payload (the /pass/qr/login
+            # approval URL), never the longPolling login_url.
+            self.assertEqual(result["type"], "form")
+            self.assertEqual(result["step_id"], "scan")
+            qr_selector = list(result["data_schema"].schema.values())[0]
+            self.assertEqual(
+                qr_selector.config.data, "https://example.invalid/pass/qr/login"
+            )
+            self.assertEqual(
+                result["description_placeholders"]["login_url"],
+                "https://example.invalid/pass/qr/login",
+            )
+            progress = await flow.async_step_scan({})
+            self.assertEqual(progress["type"], "show_progress")
+            self.assertEqual(progress["progress_action"], "wait")
             await flow._task
             done = await flow.async_step_wait()
             self.assertEqual(done["type"], "show_progress_done")
@@ -193,7 +227,8 @@ class ConfigFlowTest(unittest.TestCase):
         async def run():
             flow = self._flow(Qr)
             result = await flow.async_step_user({"country": ""})
-            self.assertEqual(result["type"], "show_progress")
+            self.assertEqual(result["type"], "form")
+            self.assertEqual(result["step_id"], "scan")
             with self.assertRaises(TimeoutError):
                 await flow._task
             finish = await flow.async_step_finish()
