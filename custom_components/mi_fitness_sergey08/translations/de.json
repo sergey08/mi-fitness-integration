@@ -41,7 +41,8 @@
   "entity": {
     "sensor": {
       "steps_today": {
-        "name": "Schritte heute"
+        "name": "Schritte heute",
+        "unit_of_measurement": "Schritte"
       },
       "distance_today": {
         "name": "Strecke heute"

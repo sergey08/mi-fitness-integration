@@ -6,7 +6,9 @@ from datetime import datetime, timezone
 
 from _loader import load
 
-map_data = load("mf_data", "data.py").map_data
+_data = load("mf_data", "data.py")
+map_data = _data.map_data
+stabilize_last_read = _data.stabilize_last_read
 
 
 @dataclass
@@ -73,6 +75,25 @@ class MapDataTest(unittest.TestCase):
             "heart_rate_latest",
         ):
             self.assertIsNone(data[key], key)
+
+    def test_last_read_only_advances_with_new_figures(self):
+        first = datetime(2026, 12, 30, 15, 0, tzinfo=timezone.utc)
+        later = datetime(2026, 12, 30, 15, 20, tzinfo=timezone.utc)
+        previous = {"steps_today": 2180, "last_read": first}
+        same = stabilize_last_read(
+            {"steps_today": 2180, "last_read": later}, previous
+        )
+        self.assertEqual(same["last_read"], first)
+        changed = stabilize_last_read(
+            {"steps_today": 2200, "last_read": later}, previous
+        )
+        self.assertEqual(changed["last_read"], later)
+        self.assertEqual(
+            stabilize_last_read({"steps_today": 1, "last_read": later}, None)[
+                "last_read"
+            ],
+            later,
+        )
 
     def test_other_day_not_used_for_today(self):
         data = map_data(today="2026-12-30", steps=[Rec()])

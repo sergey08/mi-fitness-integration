@@ -14,7 +14,7 @@ from homeassistant.util import dt as dt_util
 from .api import AuthError, MiFitClient, session_from_dict, session_to_dict
 from .api.errors import MiFitError
 from .const import CONF_SESSION, DOMAIN, POLL_INTERVAL_MINUTES
-from .data import map_data
+from .data import map_data, stabilize_last_read
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -91,6 +91,7 @@ class MiFitnessCoordinator(DataUpdateCoordinator):
             raise UpdateFailed("Could not reach the Mi Fitness cloud") from err
         # Persist a renewed session so restarts reuse it instead of
         # signing in again.
+        data = stabilize_last_read(data, self.data)
         renewed = session_to_dict(self._client.session)
         if renewed != self.entry.data.get(CONF_SESSION):
             self.hass.config_entries.async_update_entry(

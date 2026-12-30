@@ -25,7 +25,9 @@ from .coordinator import MiFitnessCoordinator
 
 # key, unit, device_class, state_class, icon, entity_category
 SENSORS = [
-    ("steps_today", "steps", None, SensorStateClass.TOTAL_INCREASING, "mdi:shoe-print", None),
+    # No native unit: the step unit is a word, so it comes from the
+    # unit_of_measurement translation in each language.
+    ("steps_today", None, None, SensorStateClass.TOTAL_INCREASING, "mdi:shoe-print", None),
     ("distance_today", UnitOfLength.KILOMETERS, SensorDeviceClass.DISTANCE, SensorStateClass.TOTAL_INCREASING, "mdi:map-marker-distance", None),
     ("active_calories_today", UnitOfEnergy.KILO_CALORIE, None, SensorStateClass.TOTAL_INCREASING, "mdi:fire", None),
     ("activity_minutes_today", UnitOfTime.MINUTES, SensorDeviceClass.DURATION, SensorStateClass.TOTAL_INCREASING, "mdi:timer-outline", None),

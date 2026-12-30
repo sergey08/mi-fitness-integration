@@ -117,3 +117,23 @@ def map_data(
 
     data["last_read"] = read_at
     return data
+
+
+def stabilize_last_read(data: dict, previous: dict | None) -> dict:
+    """Keep the previous last-read stamp while the figures do not change.
+
+    The stamp is the time the cloud last gave new figures, not the time
+    of the last poll. Advancing it on every poll would write a state
+    change (and a logbook/activity entry) every 20 minutes even when
+    nothing changed.
+    """
+    if not previous or previous.get("last_read") is None:
+        return data
+    changed = any(
+        data.get(key) != previous.get(key)
+        for key in set(data) | set(previous)
+        if key != "last_read"
+    )
+    if not changed:
+        data = {**data, "last_read": previous["last_read"]}
+    return data
