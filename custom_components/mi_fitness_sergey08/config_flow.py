@@ -58,12 +58,31 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors={"base": "cannot_connect"},
             )
         self._login_url = challenge.login_url
-        self._task = self.hass.async_create_task(
-            self.hass.async_add_executor_job(
-                lambda: self._login.wait(country=self._country)
+        try:
+            # async_create_task takes a coroutine, not the Future that
+            # async_add_executor_job returns: passing the Future raises
+            # TypeError ("a coroutine was expected, got <Future ...>"),
+            # which escaped the flow and HA showed its generic
+            # "Unknown error occurred" (beta.1 and beta.2 in real use).
+            self._task = self.hass.async_create_task(self._async_wait_login())
+            return await self.async_step_wait()
+        except Exception as err:  # noqa: BLE001 - never leak HA's generic error
+            _LOGGER.warning(
+                "Mi Fitness sign-in could not start (%s)", type(err).__name__
             )
+            return self.async_show_form(
+                step_id="user",
+                data_schema=vol.Schema(
+                    {vol.Optional(CONF_COUNTRY, default=""): cv.string}
+                ),
+                errors={"base": "cannot_connect"},
+            )
+
+    async def _async_wait_login(self):
+        """Wait for approval in the executor, as a coroutine for the task."""
+        return await self.hass.async_add_executor_job(
+            lambda: self._login.wait(country=self._country)
         )
-        return await self.async_step_wait()
 
     async def async_step_wait(self, user_input=None) -> ConfigFlowResult:
         if self._task is None:
@@ -78,6 +97,8 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_show_progress_done(next_step_id="finish")
 
     async def async_step_finish(self, user_input=None) -> ConfigFlowResult:
+        if self._task is None:
+            return await self.async_step_user()
         try:
             session = self._task.result()
         except (TimeoutError, OSError):

@@ -2,7 +2,7 @@
 
 Unofficial Home Assistant integration that reads your Xiaomi Mi Fitness cloud data and exposes it as sensors: steps, distance, active calories, activity minutes, heart rate (latest, resting, daily average and maximum), sleep (duration and stages), SpO2, stress, your last workout, and weight and BMI when a scale is on the account.
 
-> **Status: beta.** Version 0.1.0-beta.2 is a prerelease for testing. Install it from the Marketplace with beta versions shown, picking exactly v0.1.0-beta.2. There is no stable release yet.
+> **Status: beta.** Version 0.1.0-beta.3 is a prerelease for testing. Install it from the Marketplace with beta versions shown, picking exactly v0.1.0-beta.3. There is no stable release yet.
 
 > **Unofficial.** Not affiliated with, authorized or endorsed by Xiaomi. Xiaomi offers no public API for individuals, so this integration talks to a private cloud API that may change or break at any time. Data arrives when Mi Fitness syncs to the cloud, not in real time and not over Bluetooth. There is no presence or "wearing it" detection. The session is renewed automatically when possible; when it truly expires, Home Assistant asks you to sign in again.
 
@@ -11,7 +11,7 @@ The watch model does not matter: data is read at account level, so whatever your
 ## Install
 
 1. In Home Assistant, open the Marketplace, add `sergey08/mi-fitness-integration` as a custom repository (category: integration) if it is not listed yet, and show beta versions from the page menu.
-2. Download **Mi Fitness** v0.1.0-beta.2 and restart Home Assistant.
+2. Download **Mi Fitness** v0.1.0-beta.3 and restart Home Assistant.
 3. Add the **Mi Fitness** integration. Leave the country empty unless your Xiaomi account belongs to another country than the one chosen in Mi Fitness.
 4. Open the sign-in link on your phone and approve it with your Xiaomi account. Your password is not asked for or stored.
 
@@ -42,7 +42,7 @@ MIT
 
 Integración no oficial de Home Assistant que lee tus datos de la nube de Xiaomi Mi Fitness y los expone como sensores: pasos, distancia, calorías activas, minutos de actividad, pulso (último, en reposo, medio y máximo del día), sueño (duración y fases), SpO2, estrés, último entrenamiento, y peso e IMC cuando hay una báscula en la cuenta.
 
-> **Estado: beta.** La versión 0.1.0-beta.2 es una prerelease para probar. Instálala desde el Marketplace mostrando las versiones beta y eligiendo exactamente v0.1.0-beta.2. Todavía no hay versión estable.
+> **Estado: beta.** La versión 0.1.0-beta.3 es una prerelease para probar. Instálala desde el Marketplace mostrando las versiones beta y eligiendo exactamente v0.1.0-beta.3. Todavía no hay versión estable.
 
 > **No oficial.** Sin afiliación, autorización ni respaldo de Xiaomi. Xiaomi no ofrece API pública para particulares, así que esta integración habla con una API privada de la nube que puede cambiar o romperse en cualquier momento. Los datos llegan cuando Mi Fitness sincroniza con la nube, no en tiempo real ni por Bluetooth. No hay presencia ni detección de «lo llevo puesto». La sesión se renueva sola cuando se puede; cuando caduca de verdad, Home Assistant te pide iniciar sesión otra vez.
 
@@ -51,7 +51,7 @@ El modelo de reloj da igual: los datos se leen a nivel de cuenta, así que apare
 ## Instalación
 
 1. En Home Assistant, abre el Marketplace, añade `sergey08/mi-fitness-integration` como repositorio personalizado (categoría: integración) si aún no aparece, y muestra las versiones beta desde el menú de la página.
-2. Descarga **Mi Fitness** v0.1.0-beta.2 y reinicia Home Assistant.
+2. Descarga **Mi Fitness** v0.1.0-beta.3 y reinicia Home Assistant.
 3. Añade la integración **Mi Fitness**. Deja el país vacío salvo que tu cuenta Xiaomi sea de otro país distinto al elegido en Mi Fitness.
 4. Abre el enlace de inicio de sesión en el móvil y apruébalo con tu cuenta Xiaomi. No se pide ni se guarda tu contraseña.
 
