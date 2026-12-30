@@ -9,7 +9,7 @@ Unofficial Home Assistant integration that reads your Xiaomi Mi Fitness cloud da
 
 The watch model does not matter. Data is read at account level: whatever syncs to Mi Fitness on your account shows up, from Xiaomi and Redmi watches and bands to scales. It was built and validated in real use with a Redmi Watch 5 Active on a European account; other devices are not tested one by one.
 
-> **Status: stable.** Version 0.1.0 is the first stable release.
+> **Status: stable.** Version 0.1.1 is the current stable release.
 
 > **Unofficial.** Not affiliated with, authorized or endorsed by Xiaomi. Xiaomi offers no public API for individuals, so this integration talks to a private cloud API that may change or break at any time.
 
@@ -26,7 +26,7 @@ This integration is not in the default Marketplace catalog yet, so add it as a c
 1. In Home Assistant, open the **Marketplace**.
 2. Open the menu (⋮) and choose **Custom repositories**.
 3. Add `https://github.com/sergey08/mi-fitness-integration` with category **Integration**.
-4. Find **Mi Fitness** in the Marketplace list and download **v0.1.0** (or the latest stable version).
+4. Find **Mi Fitness** in the Marketplace list and download **v0.1.1** (or the latest stable version).
 5. Restart Home Assistant.
 
 ## Connect your account
@@ -135,7 +135,7 @@ Integración no oficial de Home Assistant que lee tus datos de la nube de Xiaomi
 
 El modelo de reloj da igual. Los datos se leen a nivel de cuenta: aparece todo lo que sincronice a Mi Fitness en tu cuenta, desde relojes y pulseras Xiaomi y Redmi hasta básculas. Se construyó y validó en uso real con un Redmi Watch 5 Active en una cuenta europea; el resto de dispositivos no está probado uno a uno.
 
-> **Estado: estable.** La versión 0.1.0 es la primera versión estable.
+> **Estado: estable.** La versión 0.1.1 es la versión estable actual.
 
 > **No oficial.** Sin afiliación, autorización ni respaldo de Xiaomi. Xiaomi no ofrece API pública para particulares, así que esta integración habla con una API privada de la nube que puede cambiar o romperse en cualquier momento.
 
@@ -152,7 +152,7 @@ Esta integración aún no está en el catálogo por defecto del Marketplace, as�
 1. En Home Assistant, abre el **Marketplace**.
 2. Abre el menú (⋮) y elige **Repositorios personalizados**.
 3. Añade `https://github.com/sergey08/mi-fitness-integration` con categoría **Integración**.
-4. Busca **Mi Fitness** en la lista del Marketplace y descarga **v0.1.0** (o la última versión estable).
+4. Busca **Mi Fitness** en la lista del Marketplace y descarga **v0.1.1** (o la última versión estable).
 5. Reinicia Home Assistant.
 
 ## Conectar tu cuenta
