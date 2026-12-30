@@ -26,6 +26,9 @@
     "abort": {
       "already_configured": "Esta conta Mi Fitness já está configurada.",
       "reauth_successful": "Voltou a iniciar sessão no Mi Fitness."
+    },
+    "progress": {
+      "wait": "Abre esta ligação no telemóvel e aprova o início de sessão com a tua conta Xiaomi: {login_url}\n\nEste ecrã continua sozinho quando aprovares; deixa-o aberto. A ligação expira após cerca de dois minutos."
     }
   },
   "entity": {

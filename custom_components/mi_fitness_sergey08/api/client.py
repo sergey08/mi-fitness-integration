@@ -28,7 +28,7 @@ from .domains.stress_daily import fetch_stress_daily
 from .domains.weight import fetch_weight
 from .domains.workouts import fetch_workouts
 from .errors import AuthError
-from .http_client import UrllibHttpClient
+from .http_client import default_http_client
 from .transport import Transport
 
 
@@ -44,7 +44,7 @@ class MiFitClient:
         if session is None or not session.is_valid():
             raise AuthError("No valid Mi Fitness login session.")
         self._tz = tz
-        self._http = http if http is not None else UrllibHttpClient()
+        self._http = http if http is not None else default_http_client()
         self._session = session
         self._transport = Transport(session, http=self._http, renew=self._renew)
 
@@ -53,7 +53,7 @@ class MiFitClient:
         return self._session
 
     def _renew(self, old: Session) -> Session:
-        new = renew_session(old, http=UrllibHttpClient())
+        new = renew_session(old, http=default_http_client())
         self._session = new
         return new
 
@@ -104,7 +104,7 @@ class QrLogin:
     """One QR/link login attempt, split so a UI can show the link first."""
 
     def __init__(self, *, http: Any = None) -> None:
-        self._http = http if http is not None else UrllibHttpClient()
+        self._http = http if http is not None else default_http_client()
         self._challenge: QrChallenge | None = None
         self._device_id = new_device_id()
 

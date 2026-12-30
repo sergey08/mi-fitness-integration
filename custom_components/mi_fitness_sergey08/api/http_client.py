@@ -89,3 +89,56 @@ class UrllibHttpClient:
             # Normalize to OSError with no URL in the message: login URLs
             # carry one-time tickets that must not reach logs.
             raise OSError("network request failed") from None
+
+
+class RequestsHttpClient:
+    """``requests.Session`` transport, as the upstream library uses.
+
+    Home Assistant ships ``requests`` as a core dependency, so this adds
+    no requirement. It is preferred over urllib: Xiaomi's account service
+    answers the QR login reliably to it (validated in real use), while
+    the urllib transport failed in Home Assistant with an unclassified
+    error in v0.1.0-beta.1.
+    """
+
+    def __init__(self) -> None:
+        import requests
+
+        self._requests = requests
+        self._session = requests.Session()
+
+    def get(
+        self,
+        url: str,
+        *,
+        params: dict | None = None,
+        headers: dict | None = None,
+        timeout: float = 30.0,
+        cookies: dict | None = None,
+        allow_redirects: bool | None = None,
+    ) -> HttpResponse:
+        try:
+            response = self._session.get(
+                url,
+                params=params,
+                headers=headers,
+                timeout=timeout,
+                cookies=cookies,
+                allow_redirects=True if allow_redirects is None else allow_redirects,
+            )
+        except self._requests.RequestException:
+            raise OSError("network request failed") from None
+        return HttpResponse(
+            status_code=response.status_code,
+            text=response.text,
+            headers=dict(response.headers.items()),
+            cookies=self._session.cookies.get_dict(),
+        )
+
+
+def default_http_client():
+    """Requests transport when available (Home Assistant), else urllib."""
+    try:
+        return RequestsHttpClient()
+    except Exception:  # noqa: BLE001 - any import problem falls back
+        return UrllibHttpClient()

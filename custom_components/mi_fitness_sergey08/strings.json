@@ -26,6 +26,9 @@
     "abort": {
       "already_configured": "This Mi Fitness account is already configured.",
       "reauth_successful": "You are signed in to Mi Fitness again."
+    },
+    "progress": {
+      "wait": "Open this link on your phone and approve the sign-in with your Xiaomi account: {login_url}\n\nThis screen continues on its own when you approve it; keep it open. The link expires after about two minutes."
     }
   },
   "entity": {

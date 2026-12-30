@@ -112,9 +112,9 @@ class Transport:
         max_renewals: int = _DEFAULT_MAX_RENEWALS,
     ) -> None:
         if http is None:
-            from .http_client import UrllibHttpClient
+            from .http_client import default_http_client
 
-            http = UrllibHttpClient()
+            http = default_http_client()
         self._session = session
         self._http = http
         self._delay_s = delay_s

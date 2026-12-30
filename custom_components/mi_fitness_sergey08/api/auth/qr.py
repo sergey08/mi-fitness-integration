@@ -129,9 +129,9 @@ class LoginResult:
 def _http_or_default(http: Any) -> Any:
     if http is not None:
         return http
-    from ..http_client import UrllibHttpClient
+    from ..http_client import default_http_client
 
-    return UrllibHttpClient()
+    return default_http_client()
 
 
 def _get(

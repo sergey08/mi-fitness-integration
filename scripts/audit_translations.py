@@ -51,6 +51,9 @@ def main() -> int:
     for key in re.findall(r'reason="([a-z_]+)"', flow_src):
         if f"config.abort.{key}" not in strings:
             problems.append(f"abort key not translated: {key}")
+    for action in re.findall(r'progress_action="([a-z_]+)"', flow_src):
+        if f"config.progress.{action}" not in strings:
+            problems.append(f"progress action not translated: {action}")
     for step in re.findall(r'step_id="([a-z_]+)"', flow_src):
         if step == "finish":  # internal progress-done step, never shown
             continue

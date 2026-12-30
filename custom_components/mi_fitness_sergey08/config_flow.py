@@ -42,7 +42,14 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
         self._login = QrLogin()
         try:
             challenge = await self.hass.async_add_executor_job(self._login.start)
-        except (MiFitError, OSError):
+        except Exception as err:  # noqa: BLE001 - never leak HA's generic error
+            # Any failure starting the login (network, Xiaomi refusing,
+            # unexpected payload) becomes a clear translated message.
+            # Only the exception type is logged: messages can carry the
+            # one-time login ticket.
+            _LOGGER.warning(
+                "Mi Fitness sign-in could not start (%s)", type(err).__name__
+            )
             return self.async_show_form(
                 step_id="user",
                 data_schema=vol.Schema(
@@ -89,8 +96,10 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
                 ),
                 errors={"base": "login_rejected"},
             )
-        except (RegionError, MiFitError, ValueError):
-            _LOGGER.exception("Mi Fitness sign-in failed")
+        except Exception as err:  # noqa: BLE001 - never leak HA's generic error
+            _LOGGER.warning(
+                "Mi Fitness sign-in failed (%s)", type(err).__name__
+            )
             return self.async_show_form(
                 step_id="user",
                 data_schema=vol.Schema(
