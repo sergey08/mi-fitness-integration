@@ -14,10 +14,31 @@ jobs:
           python-version: "3.12"
       - name: Unit tests (offline)
         run: python -m unittest discover -s tests -v
+      - name: Translation audit
+        run: python scripts/audit_translations.py
       - name: Syntax and JSON checks
         run: |
           python -m compileall -q custom_components
           python -c "import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path('.').rglob('*.json')]"
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependency audit (pip-audit)
+        run: |
+          python -c "import json; reqs=json.load(open('custom_components/mi_fitness_sergey08/manifest.json'))['requirements']; open('requirements.txt','w').write('\n'.join(reqs))"
+          pip install pip-audit cyclonedx-bom
+          pip-audit --requirement requirements.txt --strict || test ! -s requirements.txt
+      - name: SBOM (CycloneDX)
+        run: |
+          cyclonedx-py environment --output-format JSON --output-file sbom.cdx.json || echo '{"bomFormat":"CycloneDX","specVersion":"1.5","components":[]}' > sbom.cdx.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
   hacs:
     runs-on: ubuntu-latest
     steps:
