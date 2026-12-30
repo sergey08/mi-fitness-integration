@@ -10,7 +10,7 @@
       },
       "scan": {
         "title": "Inloggen goedkeuren",
-        "description": "Scan deze QR-code met de Xiaomi Home- of Mi Fitness-app, of open deze link op je telefoon: {login_url}\n\nAls je de link opent, moet je Xiaomi-account al ingelogd zijn in die browser; zie je ruwe tekst of een fout, log dan eerst in op je Xiaomi-account in de browser en begin hier opnieuw voor een nieuwe code. De code verloopt na ongeveer twee minuten. Druk na goedkeuring op Verzenden.",
+        "description": "Open Home Assistant op een computer of een ander scherm, zodat je deze QR-code met je telefoon kunt scannen: ga op de telefoon naar Instellingen → Xiaomi-account, tik op het scannerpictogram en keur het inloggen goed. De Mi Fitness-app en de apparaatscanner van Xiaomi Home kunnen deze accountcode niet lezen.\n\nAlternatief: open deze link in een browser waarin je Xiaomi-account al is ingelogd: {login_url}\n\nDe code verloopt na ongeveer twee minuten. Druk na goedkeuring op Verzenden.",
         "data": {
           "qr": "QR-code"
         }

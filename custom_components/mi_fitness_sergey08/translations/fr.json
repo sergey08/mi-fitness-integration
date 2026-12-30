@@ -10,7 +10,7 @@
       },
       "scan": {
         "title": "Approuver la connexion",
-        "description": "Scannez ce code QR avec l'application Xiaomi Home ou Mi Fitness, ou ouvrez ce lien sur votre téléphone : {login_url}\n\nSi vous ouvrez le lien, votre compte Xiaomi doit déjà être connecté dans ce navigateur ; si vous voyez du texte brut ou une erreur, connectez-vous d'abord à votre compte Xiaomi dans le navigateur, puis recommencez ici pour un nouveau code. Le code expire après environ deux minutes. Une fois approuvé, appuyez sur Envoyer.",
+        "description": "Ouvrez Home Assistant sur un ordinateur ou un autre écran pour pouvoir scanner ce code QR avec votre téléphone : sur le téléphone, allez dans Réglages → Compte Xiaomi, touchez l'icône du scanner et approuvez la connexion. L'application Mi Fitness et le scanner d'appareils de Xiaomi Home ne peuvent pas lire ce code de compte.\n\nAutre option : ouvrez ce lien dans un navigateur où votre compte Xiaomi est déjà connecté : {login_url}\n\nLe code expire après environ deux minutes. Une fois approuvé, appuyez sur Envoyer.",
         "data": {
           "qr": "Code QR"
         }

@@ -10,7 +10,7 @@
       },
       "scan": {
         "title": "Approve the sign-in",
-        "description": "Scan this QR code with the Xiaomi Home or Mi Fitness app, or open this link on your phone: {login_url}\n\nIf you open the link, your Xiaomi account must already be signed in in that browser; if you see raw text or an error, sign in to your Xiaomi account in the browser first, then start again here for a fresh code. The code expires after about two minutes. When you have approved it, press Submit.",
+        "description": "Open Home Assistant on a computer or another screen so you can scan this QR code with your phone: on the phone, go to Settings → Xiaomi Account and tap the scanner icon, then approve the sign-in. The Mi Fitness app and the Xiaomi Home device scanner cannot read this account code.\n\nAlternative: open this link in a browser where your Xiaomi account is already signed in: {login_url}\n\nThe code expires after about two minutes. When you have approved it, press Submit.",
         "data": {
           "qr": "QR code"
         }

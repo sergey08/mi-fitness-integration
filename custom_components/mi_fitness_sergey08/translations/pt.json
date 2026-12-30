@@ -10,7 +10,7 @@
       },
       "scan": {
         "title": "Aprovar o início de sessão",
-        "description": "Digitalize este código QR com a aplicação Xiaomi Home ou Mi Fitness, ou abra esta ligação no telemóvel: {login_url}\n\nSe abrir a ligação, a sua conta Xiaomi já deve estar iniciada nesse navegador; se vir texto em bruto ou um erro, inicie sessão na sua conta Xiaomi no navegador primeiro e recomece aqui para obter um novo código. O código expira após cerca de dois minutos. Depois de aprovar, prima Enviar.",
+        "description": "Abra o Home Assistant num computador ou noutro ecrã para poder digitalizar este código QR com o telemóvel: no telemóvel, vá a Definições → Conta Xiaomi, toque no ícone do scanner e aprove o início de sessão. A aplicação Mi Fitness e o scanner de dispositivos da Xiaomi Home não conseguem ler este código de conta.\n\nAlternativa: abra esta ligação num navegador onde a sua conta Xiaomi já esteja iniciada: {login_url}\n\nO código expira após cerca de dois minutos. Depois de aprovar, prima Enviar.",
         "data": {
           "qr": "Código QR"
         }

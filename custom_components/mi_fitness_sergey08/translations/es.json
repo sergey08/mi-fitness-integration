@@ -10,7 +10,7 @@
       },
       "scan": {
         "title": "Aprueba el inicio de sesión",
-        "description": "Escanea este código QR con la app Xiaomi Home o Mi Fitness, o abre este enlace en el móvil: {login_url}\n\nSi abres el enlace, tu cuenta Xiaomi debe estar ya iniciada en ese navegador; si ves texto raro o un error, inicia sesión en tu cuenta Xiaomi en el navegador primero y vuelve a empezar aquí para obtener un código nuevo. El código caduca en unos dos minutos. Cuando lo hayas aprobado, pulsa Enviar.",
+        "description": "Abre Home Assistant en el ordenador u otra pantalla para poder escanear este código QR con el móvil: en el móvil, ve a Ajustes → Cuenta Xiaomi y toca el icono del escáner, y aprueba el inicio de sesión. La app Mi Fitness y el escáner de dispositivos de Xiaomi Home no pueden leer este código de cuenta.\n\nAlternativa: abre este enlace en un navegador donde tu cuenta Xiaomi ya esté iniciada: {login_url}\n\nEl código caduca en unos dos minutos. Cuando lo hayas aprobado, pulsa Enviar.",
         "data": {
           "qr": "Código QR"
         }
