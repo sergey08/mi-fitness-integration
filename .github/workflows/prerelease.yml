@@ -1,0 +1,49 @@
+name: Publish release
+
+# Publishes a release when main carries a version in the manifest
+# whose tag does not exist yet: prerelease for -beta. versions, stable
+# (latest) otherwise. Idempotent: later pushes with the same version
+# do nothing. Release notes must exist at
+# .github/release-notes/v<version>.md before the version lands on main.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read manifest version
+        id: version
+        run: |
+          version=$(python3 -c "import json; print(json.load(open('custom_components/mi_fitness_sergey08/manifest.json'))['version'])")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+      - name: Publish release if the tag is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to do."
+            exit 0
+          fi
+          notes=".github/release-notes/$TAG.md"
+          test -f "$notes" || { echo "Missing release notes: $notes"; exit 1; }
+          (cd custom_components/mi_fitness_sergey08 && zip -r ../../mi_fitness.zip . -x '__pycache__/*' '*.pyc')
+          if [[ "$VERSION" == *"-beta."* ]]; then
+            gh release create "$TAG" mi_fitness.zip \
+              --prerelease \
+              --title "Mi Fitness $TAG" \
+              --notes-file "$notes"
+          else
+            gh release create "$TAG" mi_fitness.zip \
+              --latest \
+              --title "Mi Fitness $TAG" \
+              --notes-file "$notes"
+          fi
