@@ -96,8 +96,53 @@ class MapDataTest(unittest.TestCase):
         )
 
     def test_other_day_not_used_for_today(self):
+        # Yesterday's row must not leak into today; a successful read
+        # with no row for today yet is a real zero (day change).
         data = map_data(today="2026-12-30", steps=[Rec()])
-        self.assertIsNone(data["steps_today"])
+        self.assertEqual(data["steps_today"], 0)
+
+    def test_day_change_daily_totals_zero_not_unknown(self):
+        # Regression 31-12-2026 00:34: just after midnight the cloud
+        # has no row for today; daily totals show 0 and the entry
+        # stays healthy instead of "no data for today".
+        data = map_data(
+            today="2026-12-31",
+            steps=[], consumption=[], activity=[],
+            heart_rate_daily=[], heart_rate_samples=[],
+        )
+        for key in (
+            "steps_today", "distance_today",
+            "active_calories_today", "activity_minutes_today",
+        ):
+            self.assertEqual(data[key], 0, key)
+        # Heart-rate figures of today stay unknown, never zero.
+        for key in ("heart_rate_resting", "heart_rate_average", "heart_rate_max"):
+            self.assertIsNone(data[key], key)
+
+    def test_failed_read_stays_unknown(self):
+        data = map_data(today="2026-12-31")
+        for key in (
+            "steps_today", "distance_today",
+            "active_calories_today", "activity_minutes_today",
+        ):
+            self.assertIsNone(data[key], key)
+
+    def test_pai_and_vo2max_latest(self):
+        @dataclass
+        class Point:
+            epoch_s: int
+            value: float
+
+        data = map_data(
+            today="2026-12-31",
+            pai=[Point(100, 42.0), Point(200, 55.0)],
+            vo2max=[Point(150, 38.0)],
+        )
+        self.assertEqual(data["pai"], 55.0)
+        self.assertEqual(data["vo2max"], 38.0)
+        empty = map_data(today="2026-12-31", pai=[], vo2max=[])
+        self.assertIsNone(empty["pai"])
+        self.assertIsNone(empty["vo2max"])
 
 
 if __name__ == "__main__":

@@ -97,6 +97,12 @@
       },
       "bmi": {
         "name": "IMC"
+      },
+      "pai": {
+        "name": "PAI"
+      },
+      "vo2max": {
+        "name": "VO2max"
       }
     }
   }

@@ -46,6 +46,8 @@ SENSORS = [
     ("last_workout", None, SensorDeviceClass.TIMESTAMP, None, "mdi:run", None),
     ("weight", UnitOfMass.KILOGRAMS, SensorDeviceClass.WEIGHT, SensorStateClass.MEASUREMENT, "mdi:scale-bathroom", None),
     ("bmi", "kg/m²", None, SensorStateClass.MEASUREMENT, "mdi:human", None),
+    ("pai", None, None, SensorStateClass.MEASUREMENT, "mdi:chart-line", None),
+    ("vo2max", "ml/kg/min", None, SensorStateClass.MEASUREMENT, "mdi:lungs", None),
 ]
 
 

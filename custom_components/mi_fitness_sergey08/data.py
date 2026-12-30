@@ -37,15 +37,22 @@ def map_data(
     stress=None,
     weight=None,
     workouts=None,
+    pai=None,
+    vo2max=None,
     read_at: datetime | None = None,
 ) -> dict:
     """Build the sensor value dict from domain record lists."""
     data: dict = {}
 
+    # A successful read with no row for today yet (just after midnight,
+    # before the first sync) is a real zero for the daily totals, not
+    # unknown. ``None`` lists mean the read itself failed: unknown.
     step = _by_date(steps, today)
-    data["steps_today"] = step.steps if step else None
+    data["steps_today"] = step.steps if step else (0 if steps is not None else None)
     data["distance_today"] = (
-        round(step.distance_m / 1000, 3) if step and step.distance_m is not None else None
+        round(step.distance_m / 1000, 3)
+        if step and step.distance_m is not None
+        else (0 if steps is not None else None)
     )
 
     cons = _by_date(consumption, today)
@@ -55,8 +62,16 @@ def map_data(
         active = cons.active_kcal
     elif act is not None:
         active = act.active_kcal
-    data["active_calories_today"] = round(active) if active is not None else None
-    data["activity_minutes_today"] = act.activity_min if act else None
+    if active is not None:
+        data["active_calories_today"] = round(active)
+    else:
+        data["active_calories_today"] = (
+            0 if (consumption is not None or activity is not None) else None
+        )
+    if act is not None and act.activity_min is not None:
+        data["activity_minutes_today"] = act.activity_min
+    else:
+        data["activity_minutes_today"] = 0 if activity is not None else None
 
     hr = _by_date(heart_rate_daily, today)
     data["heart_rate_resting"] = hr.resting_bpm if hr else None
@@ -114,6 +129,11 @@ def map_data(
         if workout
         else {}
     )
+
+    pai_point = _latest(pai, "epoch_s")
+    data["pai"] = pai_point.value if pai_point else None
+    vo2_point = _latest(vo2max, "epoch_s")
+    data["vo2max"] = vo2_point.value if vo2_point else None
 
     data["last_read"] = read_at
     return data

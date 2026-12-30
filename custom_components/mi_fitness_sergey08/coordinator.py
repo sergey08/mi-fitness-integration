@@ -72,10 +72,14 @@ class MiFitnessCoordinator(DataUpdateCoordinator):
             stress=records(lambda: client.stress_daily(yesterday, today)),
             weight=records(lambda: client.weight(month_ago, today)),
             workouts=records(lambda: client.workouts(month_ago, today)),
+            pai=records(lambda: client.pai(month_ago, today)),
+            vo2max=records(lambda: client.vo2max(month_ago, today)),
             read_at=datetime.now(timezone.utc),
         )
-        if data["steps_today"] is None and data["heart_rate_average"] is None:
-            raise UpdateFailed("Mi Fitness returned no data for today")
+        # No row for today yet (day change, before the first sync) is a
+        # healthy entry with daily totals at zero, never a setup error.
+        # Only a read that failed outright counts as a failure, and
+        # ``records`` already turned those into ``None`` lists.
         return data
 
     async def _async_update_data(self) -> dict:

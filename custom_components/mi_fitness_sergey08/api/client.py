@@ -25,6 +25,7 @@ from .domains.sleep import fetch_sleep
 from .domains.spo2_daily import fetch_spo2_daily
 from .domains.steps import fetch_steps
 from .domains.stress_daily import fetch_stress_daily
+from .domains.vitality import fetch_pai, fetch_vo2max
 from .domains.weight import fetch_weight
 from .domains.workouts import fetch_workouts
 from .errors import AuthError
@@ -94,6 +95,14 @@ class MiFitClient:
     def weight(self, start_day, end_day) -> DomainResult:
         s, e = self._range(start_day, end_day)
         return fetch_weight(self._transport, s, e)
+
+    def pai(self, start_day, end_day) -> DomainResult:
+        s, e = self._range(start_day, end_day)
+        return fetch_pai(self._transport, s, e)
+
+    def vo2max(self, start_day, end_day) -> DomainResult:
+        s, e = self._range(start_day, end_day)
+        return fetch_vo2max(self._transport, s, e)
 
     def workouts(self, start_day, end_day) -> DomainResult:
         s, e = self._range(start_day, end_day)
