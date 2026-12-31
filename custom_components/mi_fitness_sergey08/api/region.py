@@ -6,8 +6,8 @@
 # Portions of this file are adapted from Mi-Fitness-Sync
 # (https://github.com/kevinkwee/Mi-Fitness-Sync),
 # src/mi_fitness_sync/activity/region_mapping.py and activity/transport.py,
-# used under the MIT License. See THIRD_PARTY_NOTICES for the
-# upstream copyright notice and license text.
+# used under the MIT License. See NOTICE in the
+# repository root for the upstream copyright notice.
 #
 # Upstream: Copyright (c) 2026 Michael Elian Kevin
 

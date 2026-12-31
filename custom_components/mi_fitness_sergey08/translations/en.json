@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Sign in to Mi Fitness again",
-        "description": "Your Mi Fitness sign-in has expired. Continue to get a fresh QR code and scan it with the Mi Fitness app, using the same account."
+        "description": "Your Mi Fitness sign-in has expired. Continue to get a fresh QR code, then scan it on your phone from Settings → Xiaomi Account → scanner icon, using the same account. The Mi Fitness app cannot read this account code."
       }
     },
     "error": {
       "cannot_connect": "Could not reach Xiaomi. Check your internet connection and try again in a few minutes.",
       "login_expired": "That QR code has expired. Start again to get a new one and scan it straight away.",
-      "login_rejected": "The sign-in was rejected in the app, or the account does not match. Start again and confirm it in Mi Fitness.",
+      "login_rejected": "The sign-in was rejected, or the account does not match. Start again and approve it from Settings → Xiaomi Account on your phone.",
       "unknown": "Something went wrong while signing in. Try again; the Home Assistant log has the details."
     },
     "abort": {
       "already_configured": "This Mi Fitness account is already configured.",
-      "reauth_successful": "You are signed in to Mi Fitness again."
+      "reauth_successful": "You are signed in to Mi Fitness again.",
+      "wrong_account": "That is a different Xiaomi account. Sign in again with the same account as before."
     },
     "progress": {
       "wait": "Waiting for approval. This screen continues on its own; keep it open."

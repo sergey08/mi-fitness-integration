@@ -7,8 +7,13 @@ Each piece keeps its own copyright and MIT license terms:
 
 - Jenwein/mifit — MIT License, Copyright (c) 2026 Jenwein
   https://github.com/Jenwein/mifit
-  QR login and Xiaomi Mi Fitness cloud reading, used as a library
-  dependency where possible instead of copying code.
+  QR login and Xiaomi Mi Fitness cloud reading, adapted inside the integration (see the decision below).
+
+- kevinkwee/Mi-Fitness-Sync — MIT License,
+  Copyright (c) 2026 Michael Elian Kevin
+  https://github.com/kevinkwee/Mi-Fitness-Sync
+  Portions of the adapted transport, crypto, region mapping and QR
+  login code, as noted in each file header.
 
 - batareya16/MiFitnessHass — MIT License, Copyright (c) 2026 batareya16
   https://github.com/batareya16/MiFitnessHass
@@ -34,6 +39,6 @@ Decision (2026-12-30): the mifit code is adapted inside the integration
 (custom_components/mi_fitness_sergey08/api) instead of depending on the
 PyPI package, because mifit 0.4.1 requires mcp>=2.3, which would install
 an MCP server, Starlette, Uvicorn and Pydantic into Home Assistant.
-The adapted subset has no third-party dependencies: HTTP goes through
-the Python standard library. Each adapted file keeps its attribution
+The adapted subset has no third-party dependencies: HTTP goes through requests,
+which Home Assistant already ships, with a standard-library fallback. Each adapted file keeps its attribution
 header.

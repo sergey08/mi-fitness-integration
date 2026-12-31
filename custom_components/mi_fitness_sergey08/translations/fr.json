@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Se reconnecter à Mi Fitness",
-        "description": "Votre connexion à Mi Fitness a expiré. Continuez pour obtenir un nouveau code QR et le scanner avec l'application Mi Fitness, avec le même compte."
+        "description": "Votre connexion à Mi Fitness a expiré. Continuez pour obtenir un nouveau code QR et le scanner sur votre téléphone depuis Réglages → Compte Xiaomi → icône du scanner, avec le même compte. L'application Mi Fitness ne peut pas lire ce code de compte."
       }
     },
     "error": {
       "cannot_connect": "Impossible de joindre Xiaomi. Vérifiez votre connexion Internet et réessayez dans quelques minutes.",
       "login_expired": "Ce code QR a expiré. Recommencez pour en obtenir un nouveau et scannez-le tout de suite.",
-      "login_rejected": "La connexion a été refusée dans l'application, ou le compte ne correspond pas. Recommencez et confirmez-la dans Mi Fitness.",
+      "login_rejected": "La connexion a été refusée, ou le compte ne correspond pas. Recommencez et confirmez-la depuis Réglages → Compte Xiaomi sur votre téléphone.",
       "unknown": "Quelque chose a mal tourné pendant la connexion. Réessayez ; le journal de Home Assistant contient les détails."
     },
     "abort": {
       "already_configured": "Ce compte Mi Fitness est déjà configuré.",
-      "reauth_successful": "La reconnexion à Mi Fitness a réussi."
+      "reauth_successful": "La reconnexion à Mi Fitness a réussi.",
+      "wrong_account": "C'est un autre compte Xiaomi. Reconnectez-vous avec le même compte qu'auparavant."
     },
     "progress": {
       "wait": "En attente de l'approbation. Cet écran continuera tout seul ; laissez-le ouvert."

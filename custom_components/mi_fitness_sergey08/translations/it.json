@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Accedi di nuovo a Mi Fitness",
-        "description": "Il tuo accesso a Mi Fitness è scaduto. Continua per ottenere un nuovo codice QR e scansionarlo con l'app Mi Fitness, con lo stesso account."
+        "description": "Il tuo accesso a Mi Fitness è scaduto. Continua per ottenere un nuovo codice QR e scansionarlo sul telefono da Impostazioni → Account Xiaomi → icona scanner, con lo stesso account. L'app Mi Fitness non può leggere questo codice account."
       }
     },
     "error": {
       "cannot_connect": "Non è stato possibile raggiungere Xiaomi. Controlla la connessione a Internet e riprova tra qualche minuto.",
       "login_expired": "Quel codice QR è scaduto. Ricomincia per ottenerne uno nuovo e scansionalo subito.",
-      "login_rejected": "L'accesso è stato rifiutato nell'app, oppure l'account non corrisponde. Ricomincia e confermalo in Mi Fitness.",
+      "login_rejected": "L'accesso è stato rifiutato, oppure l'account non corrisponde. Ricomincia e confermalo da Impostazioni → Account Xiaomi sul telefono.",
       "unknown": "Qualcosa è andato storto durante l'accesso. Riprova; il registro di Home Assistant contiene i dettagli."
     },
     "abort": {
       "already_configured": "Questo account Mi Fitness è già configurato.",
-      "reauth_successful": "Hai effettuato di nuovo l'accesso a Mi Fitness."
+      "reauth_successful": "Hai effettuato di nuovo l'accesso a Mi Fitness.",
+      "wrong_account": "Questo è un altro account Xiaomi. Accedi di nuovo con lo stesso account di prima."
     },
     "progress": {
       "wait": "In attesa dell'approvazione. Questa schermata continuerà da sola; lasciala aperta."

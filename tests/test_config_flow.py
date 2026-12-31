@@ -93,6 +93,18 @@ def _load_config_flow():
         def _abort_if_unique_id_configured(self):
             pass
 
+        def _abort_if_unique_id_mismatch(self, reason="unique_id_mismatch"):
+            # HA compares against the reauth entry's unique_id.
+            entry = getattr(self, "_reauth_entry", None)
+            if entry is not None and entry.unique_id != self._uid:
+                raise AbortFlow(reason)
+
+    class AbortFlow(Exception):
+        def __init__(self, reason):
+            super().__init__(reason)
+            self.reason = reason
+
+    ConfigFlow.AbortFlow = AbortFlow
     ce.ConfigFlow = ConfigFlow
     ce.ConfigFlowResult = dict
 
@@ -234,6 +246,56 @@ class ConfigFlowTest(unittest.TestCase):
             finish = await flow.async_step_finish()
             self.assertEqual(finish["type"], "form")
             self.assertEqual(finish["errors"], {"base": "login_expired"})
+
+        asyncio.run(run())
+
+    def _reauth_flow(self, session_user_id, entry_unique_id):
+        class Qr:
+            def start(self):
+                return FakeChallenge()
+
+            def wait(self, country=None):
+                session = FakeSession()
+                session.user_id = session_user_id
+                return session
+
+        flow = self._flow(Qr)
+        updated = {}
+        entry = types.SimpleNamespace(
+            unique_id=entry_unique_id, entry_id="entry-1", data={}
+        )
+        flow._reauth_entry = entry
+
+        async def reload(entry_id):
+            updated["reloaded"] = entry_id
+
+        flow.hass.config_entries = types.SimpleNamespace(
+            async_update_entry=lambda e, data: updated.update(data=data),
+            async_reload=reload,
+        )
+        return flow, updated
+
+    def test_reauth_same_account_succeeds(self):
+        async def run():
+            flow, updated = self._reauth_flow("123", "123")
+            await flow.async_step_user({"country": ""})
+            await flow._task
+            finish = await flow.async_step_finish()
+            self.assertEqual(finish["type"], "abort")
+            self.assertEqual(finish["reason"], "reauth_successful")
+            self.assertEqual(updated["reloaded"], "entry-1")
+
+        asyncio.run(run())
+
+    def test_reauth_wrong_account_aborts(self):
+        async def run():
+            flow, updated = self._reauth_flow("999", "123")
+            await flow.async_step_user({"country": ""})
+            await flow._task
+            with self.assertRaises(Exception) as ctx:
+                await flow.async_step_finish()
+            self.assertEqual(ctx.exception.reason, "wrong_account")
+            self.assertNotIn("data", updated)
 
         asyncio.run(run())
 

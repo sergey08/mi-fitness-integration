@@ -162,13 +162,17 @@ class MiFitnessConfigFlow(ConfigFlow, domain=DOMAIN):
             CONF_SESSION: session_to_dict(session),
             CONF_COUNTRY: self._country or "",
         }
+        await self.async_set_unique_id(session.user_id)
         if self._reauth_entry is not None:
+            # Reauth must stay on the same Xiaomi account: approving
+            # with another family member's phone must not put their
+            # health data into this entry.
+            self._abort_if_unique_id_mismatch(reason="wrong_account")
             self.hass.config_entries.async_update_entry(
                 self._reauth_entry, data={**self._reauth_entry.data, **data}
             )
             await self.hass.config_entries.async_reload(self._reauth_entry.entry_id)
             return self.async_abort(reason="reauth_successful")
-        await self.async_set_unique_id(session.user_id)
         self._abort_if_unique_id_configured()
         return self.async_create_entry(title="Mi Fitness", data=data)
 

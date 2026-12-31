@@ -6,8 +6,8 @@
 # Portions of this file are adapted from Mi-Fitness-Sync
 # (https://github.com/kevinkwee/Mi-Fitness-Sync),
 # src/mi_fitness_sync/activity/transport.py,
-# used under the MIT License. See THIRD_PARTY_NOTICES for the
-# upstream copyright notice and license text.
+# used under the MIT License. See NOTICE in the
+# repository root for the upstream copyright notice.
 #
 # Upstream: Copyright (c) 2026 Michael Elian Kevin
 
@@ -90,8 +90,10 @@ class Transport:
     ``renew`` is an optional hook ``renew(session) -> Session``. When a request
     gets HTTP 401, the transport calls it with the session in use, switches to the
     session it returns and sends the request once more (freshly signed). That
-    happens at most once per request and at most ``max_renewals`` times per
-    transport, and never before a 401. A renewal that returns the same service
+    happens at most once per request and never before a 401. The
+    ``max_renewals`` budget only counts renewals that did not lead to a
+    successful request: a renewed request that succeeds restores it, so a
+    long-lived transport keeps renewing as long as renewal works. A renewal that returns the same service
     token is not retried, and a 401 right after a renewal is taken for a refused
     signature, not an expired session; either one switches renewal off for this
     transport. A hook that fails with an ``OSError`` (every ``requests`` error is
@@ -120,6 +122,7 @@ class Transport:
         self._delay_s = delay_s
         self._timeout_s = timeout_s
         self._renew = renew
+        self._max_renewals = max_renewals
         self._renewals_left = max_renewals
 
     @property
@@ -152,6 +155,7 @@ class Transport:
         ``http`` (every ``requests`` exception is one: timeouts, connection
         errors) propagates unchanged, and so does one from the ``renew`` hook.
         """
+        renewed = False
         response, nonce = self._send(endpoint_path, data_obj, sign_path, base_path)
         if (
             response.status_code == 401
@@ -182,6 +186,7 @@ class Transport:
                 self._renewals_left = 0
                 raise AuthError(_SAME_TOKEN_401)
             self._session = new
+            renewed = True
             # A fresh nonce, signed with the new ssecurity and sent with the new cookies.
             response, nonce = self._send(endpoint_path, data_obj, sign_path, base_path)
             if response.status_code == 401:
@@ -219,6 +224,12 @@ class Transport:
                 code=code,
                 payload=payload,
             )
+        if renewed:
+            # The renewed session just worked, so the renewal budget is
+            # restored: without this, a long-lived client would run out
+            # after max_renewals renewals and force a fresh QR sign-in
+            # even though the stored token still renews fine.
+            self._renewals_left = self._max_renewals
         return payload
 
     def get_paged(

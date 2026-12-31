@@ -43,14 +43,19 @@ class MiFitnessCoordinator(DataUpdateCoordinator):
         month_ago = today - timedelta(days=30)
         client = self._client
 
+        reads = {"ok": 0, "failed": 0}
+
         def records(call):
             try:
-                return call().records
+                result = call().records
             except AuthError:
                 raise
             except (MiFitError, OSError) as err:
                 _LOGGER.warning("Mi Fitness read failed: %s", type(err).__name__)
+                reads["failed"] += 1
                 return None
+            reads["ok"] += 1
+            return result
 
         start_epoch = int(
             datetime(today.year, today.month, today.day, tzinfo=tz).timestamp()
@@ -77,9 +82,14 @@ class MiFitnessCoordinator(DataUpdateCoordinator):
             read_at=datetime.now(timezone.utc),
         )
         # No row for today yet (day change, before the first sync) is a
-        # healthy entry with daily totals at zero, never a setup error.
-        # Only a read that failed outright counts as a failure, and
-        # ``records`` already turned those into ``None`` lists.
+        # healthy entry with daily totals at zero, never a setup error:
+        # those reads succeed and return empty lists. But when every
+        # read failed (Xiaomi or the internet connection down), this is
+        # an outage, not an empty day: raise so Home Assistant marks
+        # the entities unavailable and retries setup instead of
+        # succeeding with unknown values and a fresh "Last update".
+        if reads["failed"] and not reads["ok"]:
+            raise UpdateFailed("Could not reach the Mi Fitness cloud")
         return data
 
     async def _async_update_data(self) -> dict:

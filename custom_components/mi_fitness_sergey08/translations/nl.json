@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Opnieuw aanmelden bij Mi Fitness",
-        "description": "Je aanmelding bij Mi Fitness is verlopen. Ga verder om een nieuwe QR-code te krijgen en scan die met de Mi Fitness-app, met hetzelfde account."
+        "description": "Je aanmelding bij Mi Fitness is verlopen. Ga verder om een nieuwe QR-code te krijgen en scan die op je telefoon via Instellingen → Xiaomi-account → scannerpictogram, met hetzelfde account. De Mi Fitness-app kan deze accountcode niet lezen."
       }
     },
     "error": {
       "cannot_connect": "Xiaomi kon niet worden bereikt. Controleer je internetverbinding en probeer het over een paar minuten opnieuw.",
       "login_expired": "Die QR-code is verlopen. Begin opnieuw om een nieuwe te krijgen en scan hem meteen.",
-      "login_rejected": "Het aanmelden is in de app geweigerd, of het account komt niet overeen. Begin opnieuw en bevestig het in Mi Fitness.",
+      "login_rejected": "Het aanmelden is geweigerd, of het account komt niet overeen. Begin opnieuw en bevestig het via Instellingen → Xiaomi-account op je telefoon.",
       "unknown": "Er ging iets mis bij het aanmelden. Probeer het opnieuw; in het logboek van Home Assistant staan de details."
     },
     "abort": {
       "already_configured": "Dit Mi Fitness-account is al ingesteld.",
-      "reauth_successful": "Je bent opnieuw aangemeld bij Mi Fitness."
+      "reauth_successful": "Je bent opnieuw aangemeld bij Mi Fitness.",
+      "wrong_account": "Dat is een ander Xiaomi-account. Meld je opnieuw aan met hetzelfde account als voorheen."
     },
     "progress": {
       "wait": "Wachten op goedkeuring. Dit scherm gaat vanzelf verder; laat het open."

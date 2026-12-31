@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Voltar a iniciar sessão no Mi Fitness",
-        "description": "O seu início de sessão no Mi Fitness expirou. Continue para obter um novo código QR e lê-lo com a aplicação Mi Fitness, com a mesma conta."
+        "description": "O seu início de sessão no Mi Fitness expirou. Continue para obter um novo código QR e lê-lo no telemóvel em Definições → Conta Xiaomi → ícone do scanner, com a mesma conta. A aplicação Mi Fitness não consegue ler este código de conta."
       }
     },
     "error": {
       "cannot_connect": "Não foi possível contactar a Xiaomi. Verifique a sua ligação à Internet e tente novamente dentro de alguns minutos.",
       "login_expired": "Esse código QR expirou. Comece de novo para obter um novo e leia-o de imediato.",
-      "login_rejected": "O início de sessão foi recusado na aplicação, ou a conta não corresponde. Comece de novo e confirme-o no Mi Fitness.",
+      "login_rejected": "O início de sessão foi recusado, ou a conta não corresponde. Comece de novo e confirme-o em Definições → Conta Xiaomi no telemóvel.",
       "unknown": "Algo correu mal ao iniciar sessão. Tente novamente; o registo do Home Assistant tem os detalhes."
     },
     "abort": {
       "already_configured": "Esta conta Mi Fitness já está configurada.",
-      "reauth_successful": "Voltou a iniciar sessão no Mi Fitness."
+      "reauth_successful": "Voltou a iniciar sessão no Mi Fitness.",
+      "wrong_account": "Essa é outra conta Xiaomi. Inicie sessão novamente com a mesma conta de antes."
     },
     "progress": {
       "wait": "A aguardar a aprovação. Este ecrã continuará sozinho; deixe-o aberto."

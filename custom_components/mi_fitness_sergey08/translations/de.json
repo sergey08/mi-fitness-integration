@@ -21,18 +21,19 @@
       },
       "reauth_confirm": {
         "title": "Erneut bei Mi Fitness anmelden",
-        "description": "Deine Mi-Fitness-Anmeldung ist abgelaufen. Mach weiter, um einen neuen QR-Code zu bekommen, und scanne ihn mit der Mi-Fitness-App, mit demselben Konto."
+        "description": "Deine Mi-Fitness-Anmeldung ist abgelaufen. Mach weiter, um einen neuen QR-Code zu bekommen, und scanne ihn auf deinem Handy über Einstellungen → Xiaomi-Konto → Scanner-Symbol, mit demselben Konto. Die Mi-Fitness-App kann diesen Konto-Code nicht lesen."
       }
     },
     "error": {
       "cannot_connect": "Xiaomi konnte nicht erreicht werden. Prüfe deine Internetverbindung und versuche es in ein paar Minuten erneut.",
       "login_expired": "Dieser QR-Code ist abgelaufen. Fang von vorne an, um einen neuen zu bekommen, und scanne ihn gleich.",
-      "login_rejected": "Die Anmeldung wurde in der App abgelehnt, oder das Konto stimmt nicht überein. Fang von vorne an und bestätige sie in Mi Fitness.",
+      "login_rejected": "Die Anmeldung wurde abgelehnt, oder das Konto stimmt nicht überein. Fang von vorne an und bestätige sie über Einstellungen → Xiaomi-Konto auf deinem Handy.",
       "unknown": "Bei der Anmeldung ist etwas schiefgelaufen. Versuche es erneut; die Einzelheiten stehen im Protokoll von Home Assistant."
     },
     "abort": {
       "already_configured": "Dieses Mi-Fitness-Konto ist bereits eingerichtet.",
-      "reauth_successful": "Du bist wieder bei Mi Fitness angemeldet."
+      "reauth_successful": "Du bist wieder bei Mi Fitness angemeldet.",
+      "wrong_account": "Das ist ein anderes Xiaomi-Konto. Melde dich erneut mit demselben Konto wie zuvor an."
     },
     "progress": {
       "wait": "Warten auf die Bestätigung. Dieser Bildschirm geht von selbst weiter; lass ihn offen."
